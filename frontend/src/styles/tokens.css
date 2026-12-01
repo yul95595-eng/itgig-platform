@@ -1,0 +1,138 @@
+/* ============================================================
+   ITGig 智接 · 设计令牌（Design Tokens）
+   视觉方向：专业交易 / 众包平台 —— 玉青主色 + 琥珀点缀 + 暖墨中性
+   ============================================================ */
+
+:root {
+  /* ---- 主色阶（玉青 Jade Teal） ---- */
+  --ig-jade-50:  #E8F3EF;
+  --ig-jade-100: #D0E7E2;
+  --ig-jade-200: #B9DBD4;
+  --ig-jade-300: #8BC3B7;
+  --ig-jade-400: #5CAB9A;
+  --ig-jade-500: #16876F; /* base */
+  --ig-jade-600: #0F6B58;
+  --ig-jade-700: #0B5446;
+  --ig-jade-800: #093F35;
+  --ig-jade-900: #072B25;
+
+  /* ---- 语义色 ---- */
+  --ig-success-500: #35A56C;
+  --ig-success-700: #2A8456;
+  --ig-warning-500: #D98E2B; /* 琥珀 Amber：金钱 / 待办 / 高亮 */
+  --ig-warning-700: #AE7222;
+  --ig-danger-500:  #D2544B; /* 交易红 */
+  --ig-danger-700:  #A8433C;
+  --ig-info-500:    #5B7C99;
+  --ig-info-700:    #49637A;
+
+  --ig-primary: var(--ig-jade-500);
+  --ig-primary-strong: var(--ig-jade-600);
+  --ig-primary-deep: var(--ig-jade-700);
+  --ig-primary-soft: var(--ig-jade-100);
+  --ig-primary-faint: var(--ig-jade-50);
+  --ig-accent: var(--ig-warning-500);
+  --ig-accent-deep: var(--ig-warning-700);
+
+  /* ---- 中性阶（暖墨 Ink，带绿底调） ---- */
+  --ig-ink-900: #17231F; /* 标题 / 主文本 */
+  --ig-ink-800: #24332D;
+  --ig-ink-700: #35443E; /* 正文 */
+  --ig-ink-600: #4C5B54;
+  --ig-ink-500: #63736C; /* 次要文本 */
+  --ig-ink-400: #8A9891; /* 弱化文本 */
+  --ig-ink-300: #B7C2BC; /* 占位 */
+  --ig-ink-200: #D6DED9; /* 强边框 */
+  --ig-ink-100: #E4EAE6; /* 边框 */
+  --ig-ink-50:  #EFF3F0; /* 分隔 / 填充 */
+
+  /* ---- 表面 ---- */
+  --ig-paper: #F5F7F5;      /* 页面底色（冷灰绿） */
+  --ig-card: #FFFFFF;        /* 卡片 */
+  --ig-card-alt: #FAFBFA;    /* 卡片内次级区块 */
+  --ig-veil: rgba(23, 35, 31, 0.45); /* 遮罩 */
+
+  /* ---- 管理后台暗色 ---- */
+  --ig-admin-bg: #101C19;
+  --ig-admin-panel: #162622;
+  --ig-admin-sidebar: #12201C;
+  --ig-admin-sidebar-hover: #1A2E28;
+  --ig-admin-sidebar-active: #16876F;
+  --ig-admin-text: #C9D6D0;
+  --ig-admin-text-dim: #7E9188;
+
+  /* ---- 圆角 ---- */
+  --ig-radius-sm: 6px;
+  --ig-radius: 8px;
+  --ig-radius-lg: 12px;
+  --ig-radius-xl: 16px;
+  --ig-radius-pill: 999px;
+
+  /* ---- 阴影（绿墨低透明度，克制） ---- */
+  --ig-shadow-xs: 0 1px 2px rgba(11, 44, 36, 0.06);
+  --ig-shadow-sm: 0 1px 3px rgba(11, 44, 36, 0.07), 0 4px 12px rgba(11, 44, 36, 0.05);
+  --ig-shadow-md: 0 2px 6px rgba(11, 44, 36, 0.08), 0 10px 28px rgba(11, 44, 36, 0.09);
+  --ig-shadow-lg: 0 6px 16px rgba(11, 44, 36, 0.10), 0 20px 48px rgba(11, 44, 36, 0.12);
+  --ig-shadow-focus: 0 0 0 3px rgba(22, 135, 111, 0.16);
+
+  /* ---- 间距刻度（4 的倍数） ---- */
+  --ig-sp-1: 4px;
+  --ig-sp-2: 8px;
+  --ig-sp-3: 12px;
+  --ig-sp-4: 16px;
+  --ig-sp-5: 24px;
+  --ig-sp-6: 32px;
+  --ig-sp-7: 48px;
+  --ig-sp-8: 64px;
+
+  /* ---- 字号阶梯 ---- */
+  --ig-fs-xs: 12px;
+  --ig-fs-sm: 13px;
+  --ig-fs-base: 14px;
+  --ig-fs-md: 16px;
+  --ig-fs-lg: 18px;
+  --ig-fs-xl: 20px;
+  --ig-fs-2xl: 24px;
+  --ig-fs-3xl: 30px;
+  --ig-fs-display: 38px;
+
+  /* ---- 字族 ---- */
+  --ig-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Source Han Sans SC', 'Noto Sans CJK SC',
+    sans-serif;
+  --ig-font-mono: 'Cascadia Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas,
+    'Liberation Mono', monospace;
+
+  /* ---- 动效 ---- */
+  --ig-ease: cubic-bezier(0.25, 0.8, 0.35, 1);
+  --ig-dur-fast: 0.15s;
+  --ig-dur: 0.22s;
+  --ig-dur-slow: 0.35s;
+
+  /* ---- 布局 ---- */
+  --ig-header-h: 64px;
+  --ig-sidebar-w: 224px;
+  --ig-sidebar-w-collapsed: 64px;
+  --ig-content-max: 1280px;
+
+  /* ---- 图表配色（与令牌同源） ---- */
+  --ig-chart-1: #16876F;
+  --ig-chart-2: #D98E2B;
+  --ig-chart-3: #4E86C4;
+  --ig-chart-4: #35A56C;
+  --ig-chart-5: #D2544B;
+  --ig-chart-6: #7A5FA6;
+  --ig-chart-7: #2E8C8C;
+  --ig-chart-8: #B87320;
+
+  /* ---- 断点参考（CSS 变量仅供注释，媒体查询用字面量）：
+     ≥1200 宽栅格 / 768–1199 折叠侧栏 / <768 移动抽屉 ---- */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ig-dur-fast: 0s;
+    --ig-dur: 0s;
+    --ig-dur-slow: 0s;
+  }
+}

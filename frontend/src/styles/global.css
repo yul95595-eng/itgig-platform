@@ -1,0 +1,295 @@
+/* ============================================================
+   全局基础样式与通用工具类
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--ig-font);
+  font-size: var(--ig-fs-base);
+  color: var(--ig-ink-700);
+  background: var(--ig-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  color: var(--ig-ink-900);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+p { margin: 0; }
+a { color: var(--ig-primary); text-decoration: none; }
+a:hover { color: var(--ig-primary-strong); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--ig-ink-200); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ig-ink-300); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- 布局工具 ---------- */
+.ig-container {
+  width: 100%;
+  max-width: var(--ig-content-max);
+  margin: 0 auto;
+  padding: 0 var(--ig-sp-5);
+}
+
+.ig-page {
+  padding: var(--ig-sp-5) 0 var(--ig-sp-7);
+}
+
+.ig-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ig-sp-4);
+  margin-bottom: var(--ig-sp-5);
+  flex-wrap: wrap;
+}
+.ig-page-head__title {
+  font-size: var(--ig-fs-2xl);
+  font-weight: 700;
+}
+.ig-page-head__sub {
+  color: var(--ig-ink-500);
+  font-size: var(--ig-fs-sm);
+  margin-top: 2px;
+}
+
+.ig-card {
+  background: var(--ig-card);
+  border: 1px solid var(--ig-ink-100);
+  border-radius: var(--ig-radius-lg);
+  box-shadow: var(--ig-shadow-xs);
+}
+.ig-card--hover {
+  transition: box-shadow var(--ig-dur) var(--ig-ease),
+    transform var(--ig-dur) var(--ig-ease),
+    border-color var(--ig-dur) var(--ig-ease);
+}
+.ig-card--hover:hover {
+  box-shadow: var(--ig-shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--ig-jade-200);
+}
+
+.ig-section-title {
+  font-size: var(--ig-fs-lg);
+  font-weight: 650;
+  color: var(--ig-ink-900);
+  display: flex;
+  align-items: center;
+  gap: var(--ig-sp-2);
+}
+.ig-section-title::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--ig-jade-500), var(--ig-jade-300));
+}
+
+.ig-grid {
+  display: grid;
+  gap: var(--ig-sp-4);
+}
+.ig-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ig-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ig-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.ig-flex { display: flex; align-items: center; }
+.ig-flex-between { display: flex; align-items: center; justify-content: space-between; }
+.ig-flex-col { display: flex; flex-direction: column; }
+.ig-gap-1 { gap: var(--ig-sp-1); }
+.ig-gap-2 { gap: var(--ig-sp-2); }
+.ig-gap-3 { gap: var(--ig-sp-3); }
+.ig-gap-4 { gap: var(--ig-sp-4); }
+.ig-grow { flex: 1; min-width: 0; }
+.ig-wrap { flex-wrap: wrap; }
+
+.ig-text-muted { color: var(--ig-ink-500); }
+.ig-text-dim { color: var(--ig-ink-400); }
+.ig-text-strong { color: var(--ig-ink-900); font-weight: 600; }
+.ig-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ig-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ig-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- 金额：等宽数字 ---------- */
+.ig-money {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  letter-spacing: 0.01em;
+}
+.ig-money--in { color: var(--ig-success-500); }
+.ig-money--out { color: var(--ig-danger-500); }
+.ig-money--accent { color: var(--ig-accent-deep); }
+
+/* ---------- 状态色点 ---------- */
+.ig-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+.ig-dot--jade { background: var(--ig-jade-500); }
+.ig-dot--amber { background: var(--ig-warning-500); }
+.ig-dot--red { background: var(--ig-danger-500); }
+.ig-dot--gray { background: var(--ig-ink-300); }
+.ig-dot--blue { background: var(--ig-info-500); }
+
+/* ---------- 空态 / 骨架 ---------- */
+.ig-empty {
+  padding: var(--ig-sp-7) var(--ig-sp-4);
+  text-align: center;
+  color: var(--ig-ink-400);
+}
+.ig-empty__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--ig-sp-3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ig-ink-50);
+  color: var(--ig-ink-300);
+  font-size: 26px;
+}
+.ig-empty__title {
+  font-size: var(--ig-fs-md);
+  color: var(--ig-ink-500);
+  font-weight: 600;
+  margin-bottom: var(--ig-sp-1);
+}
+.ig-empty__hint { font-size: var(--ig-fs-sm); }
+
+.ig-skeleton-line {
+  height: 14px;
+  border-radius: var(--ig-radius-sm);
+  background: linear-gradient(90deg, var(--ig-ink-50) 25%, #F7FAF8 42%, var(--ig-ink-50) 60%);
+  background-size: 400% 100%;
+  animation: ig-shimmer 1.4s ease infinite;
+}
+@keyframes ig-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ---------- 页面转场（克制） ---------- */
+.ig-fade-enter-active { transition: opacity 0.18s var(--ig-ease), transform 0.18s var(--ig-ease); }
+.ig-fade-leave-active { transition: opacity 0.12s linear; position: absolute; width: 100%; }
+.ig-fade-enter-from { opacity: 0; transform: translateY(8px); }
+.ig-fade-leave-to { opacity: 0; }
+
+.ig-fadeup-enter-active { animation: ig-fadeup 0.32s var(--ig-ease) both; }
+@keyframes ig-fadeup {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 顶栏 / 侧栏通用 ---------- */
+.ig-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--ig-jade-500), var(--ig-jade-300));
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--ig-fs-md);
+  line-height: 1;
+}
+.ig-avatar > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ig-avatar.is-sm { width: 30px; height: 30px; font-size: var(--ig-fs-xs); }
+.ig-avatar.is-lg { width: 56px; height: 56px; font-size: var(--ig-fs-2xl); }
+.ig-avatar.is-xl { width: 84px; height: 84px; font-size: var(--ig-fs-3xl); }
+
+.ig-level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: var(--ig-radius-pill);
+  font-size: var(--ig-fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  background: linear-gradient(120deg, rgba(217, 142, 43, 0.14), rgba(217, 142, 43, 0.06));
+  color: var(--ig-accent-deep);
+  border: 1px solid rgba(217, 142, 43, 0.28);
+  font-variant-numeric: tabular-nums;
+}
+
+.ig-role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  height: 22px;
+  border-radius: var(--ig-radius-pill);
+  font-size: var(--ig-fs-xs);
+  font-weight: 600;
+}
+.ig-role-chip--client { background: rgba(91, 124, 153, 0.12); color: var(--ig-info-700); border: 1px solid rgba(91, 124, 153, 0.3); }
+.ig-role-chip--dev { background: rgba(22, 135, 111, 0.10); color: var(--ig-jade-700); border: 1px solid rgba(22, 135, 111, 0.28); }
+
+/* ---------- 首页 Hero 网格纹理 ---------- */
+.ig-hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1199.98px) {
+  .ig-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ig-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+  .ig-container { padding: 0 var(--ig-sp-3); }
+  .ig-page { padding-top: var(--ig-sp-4); }
+  .ig-grid--2, .ig-grid--3, .ig-grid--4 { grid-template-columns: 1fr; }
+  .ig-page-head__title { font-size: var(--ig-fs-xl); }
+  .ig-hide-mobile { display: none !important; }
+}
+@media (min-width: 768px) {
+  .ig-hide-desktop { display: none !important; }
+}

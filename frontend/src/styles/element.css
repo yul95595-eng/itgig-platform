@@ -1,0 +1,235 @@
+/* ============================================================
+   Element Plus 主题深度定制：全部经由 CSS 变量覆盖，
+   与 tokens.css 同源（色值按 EP mix 规则预计算）。
+   ============================================================ */
+
+:root {
+  /* ---- 主色 ---- */
+  --el-color-primary: #16876F;
+  --el-color-primary-light-3: #5CAB9A;
+  --el-color-primary-light-5: #8BC3B7;
+  --el-color-primary-light-7: #B9DBD4;
+  --el-color-primary-light-8: #D0E7E2;
+  --el-color-primary-light-9: #E8F3EF;
+  --el-color-primary-dark-2: #126C59;
+
+  /* ---- 成功 ---- */
+  --el-color-success: #35A56C;
+  --el-color-success-light-3: #72C098;
+  --el-color-success-light-5: #9AD2B6;
+  --el-color-success-light-7: #C2E4D3;
+  --el-color-success-light-8: #D7EDE2;
+  --el-color-success-light-9: #EBF6F0;
+  --el-color-success-dark-2: #2A8456;
+
+  /* ---- 警告（琥珀） ---- */
+  --el-color-warning: #D98E2B;
+  --el-color-warning-light-3: #E4B06B;
+  --el-color-warning-light-5: #ECC795;
+  --el-color-warning-light-7: #F4DDBF;
+  --el-color-warning-light-8: #F8E8D5;
+  --el-color-warning-light-9: #FDF4EA;
+  --el-color-warning-dark-2: #AE7222;
+
+  /* ---- 危险（交易红） ---- */
+  --el-color-danger: #D2544B;
+  --el-color-danger-light-3: #E08781;
+  --el-color-danger-light-5: #E9AAA5;
+  --el-color-danger-light-7: #F2CCC9;
+  --el-color-danger-light-8: #F6DDDB;
+  --el-color-danger-light-9: #FBEEEE;
+  --el-color-danger-dark-2: #A8433C;
+  --el-color-error: #D2544B;
+  --el-color-error-light-3: #E08781;
+  --el-color-error-light-5: #E9AAA5;
+  --el-color-error-light-7: #F2CCC9;
+  --el-color-error-light-8: #F6DDDB;
+  --el-color-error-light-9: #FBEEEE;
+  --el-color-error-dark-2: #A8433C;
+
+  /* ---- 信息（石板蓝） ---- */
+  --el-color-info: #5B7C99;
+  --el-color-info-light-3: #8CA3B8;
+  --el-color-info-light-5: #ADBECC;
+  --el-color-info-light-7: #CED8E0;
+  --el-color-info-light-8: #DEE5EB;
+  --el-color-info-light-9: #EFF2F5;
+  --el-color-info-dark-2: #49637A;
+
+  /* ---- 文本 / 边框 / 填充 / 背景 ---- */
+  --el-text-color-primary: #17231F;
+  --el-text-color-regular: #35443E;
+  --el-text-color-secondary: #63736C;
+  --el-text-color-placeholder: #8A9891;
+  --el-text-color-disabled: #B7C2BC;
+
+  --el-border-color: #D6DED9;
+  --el-border-color-light: #E4EAE6;
+  --el-border-color-lighter: #E9EFEB;
+  --el-border-color-extra-light: #EFF3F0;
+  --el-border-color-dark: #C2CDC7;
+  --el-border-color-hover: #8BC3B7;
+
+  --el-fill-color: #E9EFEB;
+  --el-fill-color-light: #F2F6F3;
+  --el-fill-color-lighter: #F7FAF8;
+  --el-fill-color-blank: #FFFFFF;
+  --el-fill-color-dark: #DFE7E2;
+  --el-fill-color-darker: #D6DED9;
+
+  --el-bg-color: #FFFFFF;
+  --el-bg-color-page: #F5F7F5;
+  --el-bg-color-overlay: #FFFFFF;
+
+  --el-disabled-bg-color: #F2F6F3;
+  --el-disabled-text-color: #B7C2BC;
+  --el-disabled-border-color: #E4EAE6;
+
+  /* ---- 形状 / 字体 / 阴影 ---- */
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-font-family: var(--ig-font);
+  --el-font-size-base: 14px;
+  --el-font-size-small: 13px;
+  --el-font-size-extra-small: 12px;
+
+  --el-box-shadow-light: 0 2px 6px rgba(11, 44, 36, 0.08), 0 10px 28px rgba(11, 44, 36, 0.09);
+  --el-box-shadow: 0 6px 16px rgba(11, 44, 36, 0.10), 0 20px 48px rgba(11, 44, 36, 0.12);
+
+  --el-transition-duration: 0.22s;
+}
+
+/* ---------- 组件级微调（克制，只动形不动骨） ---------- */
+
+/* 按钮：稍大圆角、字重 500、主按钮深一档 hover */
+.el-button {
+  border-radius: var(--ig-radius);
+  font-weight: 500;
+  transition: background-color var(--ig-dur-fast) var(--ig-ease),
+    border-color var(--ig-dur-fast) var(--ig-ease),
+    box-shadow var(--ig-dur-fast) var(--ig-ease),
+    transform var(--ig-dur-fast) var(--ig-ease);
+}
+.el-button--large { border-radius: 10px; }
+.el-button:not(.is-disabled):active { transform: translateY(1px); }
+.el-button--primary {
+  box-shadow: 0 1px 2px rgba(11, 44, 36, 0.14);
+}
+
+/* 卡片：柔和描边 + 浅影 */
+.el-card {
+  border-radius: var(--ig-radius-lg);
+  border-color: var(--ig-ink-100);
+  box-shadow: var(--ig-shadow-xs) !important;
+}
+.el-card__header {
+  font-weight: 600;
+  color: var(--ig-ink-900);
+  border-bottom-color: var(--ig-ink-50);
+}
+
+/* 输入 / 选择：聚焦光环 */
+.el-input__wrapper, .el-textarea__inner {
+  border-radius: var(--ig-radius);
+}
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--el-color-primary) inset, var(--ig-shadow-focus) !important;
+}
+
+/* 表格：表头填充弱、行 hover 主色淡底 */
+.el-table th.el-table__cell {
+  background-color: var(--ig-card-alt);
+  color: var(--ig-ink-600);
+  font-weight: 600;
+}
+.el-table .el-table__row:hover > .el-table__cell {
+  background-color: var(--ig-jade-50) !important;
+}
+
+/* 标签：药丸化 */
+.el-tag {
+  border-radius: var(--ig-radius-pill);
+}
+.el-tag--small { height: 22px; padding: 0 10px; }
+
+/* 对话框 / 抽屉 */
+.el-dialog {
+  border-radius: var(--ig-radius-xl);
+  box-shadow: var(--ig-shadow-lg);
+}
+.el-drawer {
+  border-radius: 0;
+}
+
+/* 分页 */
+.el-pagination {
+  --el-pagination-button-bg-color: transparent;
+  font-weight: 400;
+}
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--ig-jade-500);
+}
+
+/* 徽标：交易红 */
+.el-badge__content.is-fixed {
+  background-color: var(--ig-danger-500);
+  border: none;
+}
+
+/* 步骤条 / 时间线 */
+.el-timeline .el-timeline-item__node {
+  box-shadow: none;
+}
+
+/* 进度条 */
+.el-progress-bar__outer {
+  border-radius: var(--ig-radius-pill);
+  background-color: var(--ig-ink-50);
+}
+.el-progress-bar__inner {
+  border-radius: var(--ig-radius-pill);
+}
+
+/* Tabs：去掉厚重下划线，文字加重选中态 */
+.el-tabs__item { font-weight: 500; }
+.el-tabs__nav-wrap::after { height: 1px; background-color: var(--ig-ink-100); }
+
+/* 菜单（管理后台暗色侧栏用） */
+.el-menu--vertical.el-menu--admin {
+  --el-menu-bg-color: var(--ig-admin-sidebar);
+  --el-menu-text-color: var(--ig-admin-text);
+  --el-menu-hover-bg-color: var(--ig-admin-sidebar-hover);
+  --el-menu-active-color: #4FC3A9;
+  border-right: none;
+}
+.el-menu--admin .el-menu-item.is-active {
+  background-color: rgba(22, 135, 111, 0.22);
+  border-radius: var(--ig-radius);
+  margin: 2px 8px;
+  width: calc(100% - 16px);
+}
+.el-menu--admin .el-menu-item {
+  margin: 2px 8px;
+  width: calc(100% - 16px);
+  border-radius: var(--ig-radius);
+  height: 42px;
+}
+
+/* 描述列表 */
+.el-descriptions__label { color: var(--ig-ink-500); font-weight: 500; }
+
+/* 骨架屏：柔和呼吸 */
+.el-skeleton__item {
+  border-radius: var(--ig-radius);
+  background: linear-gradient(90deg, var(--ig-ink-50) 25%, var(--ig-card-alt) 42%, var(--ig-ink-50) 60%);
+  background-size: 400% 100%;
+}
+
+/* 消息弹出：圆角与阴影 */
+.el-message {
+  border-radius: var(--ig-radius-lg);
+  box-shadow: var(--ig-shadow-md);
+}
+
+/* Empty：默认图标太素，配合自定义 EmptyState 组件使用 */
+.el-empty__description { color: var(--ig-ink-400); }

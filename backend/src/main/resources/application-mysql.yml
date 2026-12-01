@@ -1,0 +1,27 @@
+# ===================================================================
+# MySQL 8 profile（SPEC §1.1：profile 可切换，同一套实体两种模式都能跑通）
+# 启动方式：mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+#   或 java -jar itgig-backend.jar --spring.profiles.active=mysql
+# 需先建库：CREATE DATABASE itgig DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+# ===================================================================
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/itgig?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+    hikari:
+      pool-name: itgig-mysql-pool
+      maximum-pool-size: 20
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Shanghai
+  h2:
+    console:
+      enabled: false
