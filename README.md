@@ -1,6 +1,6 @@
 # ITGig 智接 · IT 众包接单交易平台
 
-> 毕业设计重构项目：把一份「点了就报错、钱和状态都不对」的粗糙老项目，重做成**业务闭环端到端跑通、前后端契约严格一致、可答辩**的众包交易平台。
+> 个人项目：把一份「点了就报错、钱和状态都不对」的粗糙原型，重做成**业务闭环端到端跑通、前后端契约严格一致、可独立运行**的众包交易平台。
 
 **平台一句话**：企业发需求 → 平台审核 → 开发者投标 → 雇主选标 → 资金托管 → 交付/验收 → 自动分账结算 → 双向互评 → 提现，全程以「资源点」计价并由后端状态机与账本兜底。
 
@@ -8,7 +8,7 @@
 
 ## ⚠️ 合规声明（务必先读）
 
-本项目定位为**毕业设计沙箱演示**：
+本项目为**个人项目**，定位是**沙箱演示**：
 
 - **不提供任何真实支付通道接入**（无微信/支付宝/银行对接，无商户号、无密钥）；
 - 资源点**充值到账由沙箱确认或管理员审核产生**，不是真实资金入账；
@@ -25,7 +25,7 @@
 | 数据库 | 默认 H2 文件库（MySQL 兼容模式）+ 幂等种子数据；可通过 `mysql` profile 切 MySQL 8 |
 | 前端 | Vue 3 + Vite 5 + TypeScript + Element Plus + Pinia + ECharts（用户端 / 管理端双端 SPA） |
 | 规模（实测） | 后端 110 个 Java 文件 / 8,667 行 / 17 张表 / 19 个枚举 / 11 个控制器；前端 48 个 `.vue`（30 页面 + 2 布局 + 15 组件） |
-| 测试 | JUnit 5 + `@SpringBootTest` 全量上下文 + MockMvc，**9 个测试类 / 58 个用例，全绿**（`Tests run: 58, Failures: 0, Errors: 0, Skipped: 0`） |
+| 测试 | JUnit 5 + `@SpringBootTest` 全量上下文 + MockMvc，**10 个测试类 / 61 个用例，全绿**（`Tests run: 61, Failures: 0, Errors: 0, Skipped: 0`） |
 | 接口文档 | Swagger UI：`http://localhost:8080/api/swagger-ui.html` |
 | 端口 | 后端 `8080`（`context-path=/api`）、前端 `5173`（Vite 代理 `/api` → 8080） |
 
@@ -62,7 +62,7 @@ itgig-platform/
 在 `itgig-platform` 目录下打开 **PowerShell**：
 
 ```powershell
-# ① 全量构建：后端 clean package（含 58 例测试）+ 前端 vue-tsc + vite build
+# ① 全量构建：后端 clean package（含 61 例测试）+ 前端 vue-tsc + vite build
 .\scripts\build-all.ps1
 
 # ② 启动后端（默认 H2 文件库，首次自动构建；cwd 自动切到 backend）
@@ -161,7 +161,7 @@ MySQL 下 `ddl-auto` 同样为 `update`，首次启动自动建 17 张表并灌�
 mvn -B -f backend\pom.xml test
 ```
 
-预期：`Tests run: 58, Failures: 0, Errors: 0, Skipped: 0`（9 个测试类）。逐类结果、58 条用例的 `@DisplayName` 原文、测试基座隔离纪律与已知缺口见 [docs/05-测试报告.md](docs/05-测试报告.md)。
+预期：`Tests run: 61, Failures: 0, Errors: 0, Skipped: 0`（10 个测试类）。逐类结果、61 条用例的 `@DisplayName` 原文、测试基座隔离纪律与已知缺口见 [docs/05-测试报告.md](docs/05-测试报告.md)。
 
 > 关于并发：**本项目未使用 `@Version` 乐观锁或 `@Lock(PESSIMISTIC)` 悲观锁**（全主源码检索零命中），资金安全依赖「单写入口 + 事务边界 + 不变量断言」三条纪律，在单实例演示场景下成立；多实例部署仍需补行级锁。该边界在 SPEC §9 与 docs/05 §6 中如实记录，答辩时按此口径表述。
 
@@ -176,7 +176,7 @@ mvn -B -f backend\pom.xml test
 | [docs/02-数据库设计.md](docs/02-数据库设计.md) | 17 张表字段、索引、关系与 ER 说明 |
 | [docs/03-接口文档.md](docs/03-接口文档.md) | 全量接口契约、错误码表、请求/响应样例 |
 | [docs/04-核心算法与状态机.md](docs/04-核心算法与状态机.md) | 托管守恒、状态机矩阵、成长值/等级/费率、提现守卫 |
-| [docs/05-测试报告.md](docs/05-测试报告.md) | 58 例逐条结果、资金一致性专项论证、已知缺口 |
+| [docs/05-测试报告.md](docs/05-测试报告.md) | 61 例逐条结果、资金一致性专项论证、已知缺口 |
 | [docs/06-部署运行手册.md](docs/06-部署运行手册.md) | 环境、构建、启动、MySQL 切换、故障排查 |
 | [docs/07-答辩要点与亮点陈述.md](docs/07-答辩要点与亮点陈述.md) | 开场陈述、五大亮点、高频问答、演示脚本、红线对照 |
 
